@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гаражный Автосервис | Ремонт и Обслуживание</title>
+    <style>
+        :root {
+            --bg-main: #0f1115;
+            --bg-card: #181b20;
+            --accent: #0075ff;
+            --accent-hover: #005bb5;
+            --text-main: #ffffff;
+            --text-muted: #9aa0a6;
+            --border: #2a2e35;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(15, 17, 21, 0.9);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: #fff;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .hero {
+            padding: 160px 8% 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            background: linear-gradient(180deg, rgba(0, 117, 255, 0.08) 0%, rgba(15, 17, 21, 0) 100%);
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            max-width: 750px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .services, .reviews, .custom-request {
+            padding: 60px 8%;
+        }
+
+        .section-title {
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .card .price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .custom-banner {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .custom-banner-text h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .custom-banner-text p {
+            color: var(--text-muted);
+            max-width: 500px;
+        }
+
+        .review-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .author {
+            font-weight: 700;
+        }
+
+        .stars {
+            color: #ffb703;
+        }
+
+        .booking {
+            padding: 80px 8%;
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-box {
+            max-width: 550px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+        }
+
+        footer {
+            padding: 40px 8%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .modal-content button {
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 30px; }
+            header { padding: 15px 5%; }
+            nav { display: none; }
+            .hero, .services, .reviews, .custom-request, .booking { padding-left: 5%; padding-right: 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">GARAGE<span>SERVICE</span></div>
+        <nav>
+            <a href="#services">Услуги</a>
+            <a href="#custom">Нестандартные работы</a>
+            <a href="#reviews">Отзывы</a>
+        </nav>
+        <button class="btn" onclick="scrollToForm()">Записаться</button>
+    </header>
+
+    <section class="hero">
+        <h1>Честный ремонт авто в частном сервисе</h1>
+        <p>Работаем на совесть, без лишних наценок. Ручной осмотр, замена деталей, ТО и устранение любых стуков/шумов.</p>
+        <button class="btn" onclick="scrollToForm('Сможем починить?')">Узнать, сможем ли починить</button>
+    </section>
+
+    <section class="services" id="services">
+        <h2 class="section-title">Основные услуги</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Ручной осмотр и дефектовка</h3>
+                <p>Визуальный осмотр ходовой, двигателя, поиск стуков, люфтов и утечек жидкостей.</p>
+                <div class="price">от 500 ₽</div>
+            </div>
+            <div class="card">
+                <h3>Замена масла и фильтров</h3>
+                <p>Быстрая замена моторного и трансмиссионного масла, фильтров и свечей.</p>
+                <div class="price">от 1 000 ₽</div>
+            </div>
+            <div class="card">
+                <h3>Ремонт ходовой и подвески</h3>
+                <p>Замена амортизаторов, шаровых, сайлентблоков, рычагов, тормозных дисков и колодок.</p>
+                <div class="price">от 1 500 ₽</div>
+            </div>
+            <div class="card">
+                <h3>Мелкий и слесарный ремонт</h3>
+                <p>Замена ремней, патрубков, глушителей, навесного оборудования и прочая слесарка.</p>
+                <div class="price">По договоренности</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="custom-request" id="custom">
+        <div class="custom-banner">
+            <div class="custom-banner-text">
+                <h3>Сложная поломка или редкое авто?</h3>
+                <p>Опишите проблему или приедьте на визуальный осмотр — подскажем, сможем ли взять авто в работу и сколько это займет времени.</p>
+            </div>
+            <button class="btn" onclick="scrollToForm('Оценка ремонта')">Оставить заявку на осмотр</button>
+        </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+        <h2 class="section-title">Отзывы клиентов</h2>
+        <div class="grid">
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="author">Михаил</span>
+                    <span class="stars">★★★★★</span>
+                </div>
+                <p>«Отличный гаражный сервис! Ребята быстро нашли стук в подвеске, хотя в других местах предлагали менять всё подряд. Сделали за полдня, цены супер.»</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="author">Сергей</span>
+                    <span class="stars">★★★★★</span>
+                </div>
+                <p>«Менял масло и тормозные диски. Всё четко, без лишнего развода. Все снятые детали показывают, сразу видно честный подход.»</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="author">Артем</span>
+                    <span class="stars">★★★★★</span>
+                </div>
+                <p>«Заезжал на осмотр перед дальней дорогой. Всё вручную прощупали, подтянули, дали советы что докупить. Рекомендую!»</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking" id="booking-section">
+        <h2 class="section-title">Запись и оценка работы</h2>
+        <form class="form-box" onsubmit="submitForm(event)">
+            <input type="text" id="name" placeholder="Ваше имя" required>
+            <input type="tel" id="phone" placeholder="Номер телефона" required>
+            <input type="text" id="auto" placeholder="Марка и модель авто (например: Ford Focus 2)" required>
+            <select id="service" required>
+                <option value="" disabled selected>Что нужно сделать?</option>
+                <option value="check">Ручной осмотр / Поиск стука</option>
+                <option value="to">Замена масла и ТО</option>
+                <option value="hod">Ремонт подвески / ходовой</option>
+                <option value="custom">Узнать, сможем ли починить (описание ниже)</option>
+            </select>
+            <textarea id="comment" placeholder="Опишите проблему или что шумит/стучит (необязательно)"></textarea>
+            <button type="submit" class="btn">Отправить заявку</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 GarageService. Работаем на совесть.</p>
+    </footer>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3>Заявка принята!</h3>
+            <p>Скоро свяжемся с вами, уточним детали и подскажем по срокам и стоимости.</p>
+            <button class="btn" onclick="closeModal()">Отлично</button>
+        </div>
+    </div>
+
+    <script>
+        function scrollToForm(serviceType) {
+            document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+            if (serviceType) {
+                const select = document.getElementById('service');
+                if (serviceType === 'Сможем починить?' || serviceType === 'Оценка ремонта') {
+                    select.value = 'custom';
+                }
+            }
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            document.getElementById('modal').style.display = 'flex';
+            event.target.reset();
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
